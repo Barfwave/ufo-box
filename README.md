@@ -16,7 +16,7 @@ Free and open source (GPL-3.0). A fork of [Sloop](https://github.com/isod89/sloo
 - The FM-1 stays the tempo master: Start, Stop and MIDI clock over USB-C.
 
 ## Install
-Download `UFO-BOX-V1.fwsc` from the [Releases](../../releases) page and flash it with the installer page, with the FM-1 plugged straight into the PC. See the release notes for the steps and for the known limits.
+Open the [installer page](https://barfwave.github.io/ufo-box/webapp/installer/) in Chrome or Edge, with the FM-1 plugged straight into the PC, and flash. The firmware file `UFO-BOX-V1.fwsc` is also on the [Releases](../../releases) page. See the release notes for the steps and for the known limits.
 
 ## Build it yourself
 See [BUILDING.md](BUILDING.md) and [UFO-BOX-CHECKLIST.md](UFO-BOX-CHECKLIST.md). You need the JieLi compiler and three files of the AC79 SDK.

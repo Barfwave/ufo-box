@@ -31,9 +31,11 @@ A drum-machine firmware for the M-VAVE FM-1. You pick a style, set how busy and 
 
 ## Install
 
-1. Download `UFO-BOX-V1.fwsc` from the assets below.
-2. Open the installer page, plug the FM-1 straight into the PC (not through a hub), and flash. Press Ctrl+Shift+R on the page first.
+1. Open the installer page: https://barfwave.github.io/ufo-box/webapp/installer/ (Chrome or Edge). Press Ctrl+Shift+R on the page first.
+2. Plug the FM-1 straight into the PC (not through a hub) and flash.
 3. To go back to the stock firmware, use M-UPGRADE as for Sloop.
+
+The firmware file `UFO-BOX-V1.fwsc` is also in the assets below.
 
 The build instructions are in `BUILDING.md` and `UFO-BOX-CHECKLIST.md` if you want to build it yourself.
 
