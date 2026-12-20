@@ -1,1 +1,390 @@
-<!doctype html><meta charset="utf-8"><title>SLOOP</title><meta http-equiv="refresh" content="0; url=webapp/installer/"><a href="webapp/installer/">SLOOP installer</a>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UFO BOX: drum machine firmware for the M-VAVE FM-1</title>
+<meta name="claude:search" content="The user manual for UFO BOX V1, drum machine firmware for the M-VAVE FM-1. A dark, starry, pixel-art page with a flying UFO, a pixel UFO, and sections in blue, green, yellow and orange. Covers styles, kits, complexity, fills, punch-in FX, visualizers and flashing. Also called the UFO BOX handbook.">
+<style>
+:root{--bg:#05050d;--fg:#ece9e0;--dim:#8c8ca3;--blue:#3c78ff;--green:#3ce66e;--yellow:#ffd728;--orange:#ff7828;--line:#25264a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 "Courier New",ui-monospace,Menlo,monospace;font-weight:600}
+canvas#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><style>
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0 10px}
+a.gbtn{padding:11px 18px;border:2px solid var(--line);border-radius:6px;color:var(--fg);text-decoration:none;background:#0b0b1c;font-weight:800}
+a.gbtn:hover,a.gbtn:focus{border-color:var(--yellow)}
+a.gbtn.main{border-color:var(--green);background:#0d1a12}
+.intro{max-width:620px;margin:10px auto 0;color:var(--dim)}
+.face{image-rendering:pixelated}
+</style></head><body><canvas id="sky"></canvas>
+<style>
+.wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:20px 18px 80px;display:grid;grid-template-columns:230px 1fr;gap:34px}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}nav.toc{position:static!important;order:2}}
+header.hero{grid-column:1/-1;text-align:center;position:relative;padding:18px 0 8px}
+.face{width:180px;image-rendering:pixelated;animation:bob 3s ease-in-out infinite}
+.ufo{position:absolute;top:30px;left:-90px;width:84px;image-rendering:pixelated;animation:fly 11s linear infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@keyframes fly{0%{left:-90px;top:20px}50%{top:70px}100%{left:100%;top:20px}}
+.wm{font:900 clamp(40px,9vw,76px)/1 "Courier New",monospace;letter-spacing:.06em;text-shadow:4px 4px 0 #000}
+.wm b:nth-child(1),.wm b:nth-child(5){color:var(--blue)}.wm b:nth-child(2),.wm b:nth-child(6){color:var(--green)}.wm b:nth-child(3),.wm b:nth-child(7){color:var(--yellow)}.wm b:nth-child(4){color:var(--orange)}
+.sub{color:var(--green);letter-spacing:.3em;font-size:13px;margin-top:6px}
+.strip{height:8px;margin:18px auto 0;max-width:520px;background:linear-gradient(90deg,var(--blue) 0 25%,var(--green) 25% 50%,var(--yellow) 50% 75%,var(--orange) 75%)}
+nav.toc{position:sticky;top:18px;align-self:start;display:flex;flex-direction:column;gap:2px;font-size:13px;background:rgba(10,11,28,.85);border:2px solid var(--line);padding:10px;box-shadow:4px 4px 0 #000}
+nav.toc a{color:var(--dim);text-decoration:none;padding:3px 6px;border-left:4px solid transparent}
+nav.toc a:hover{color:#fff;border-left-color:currentColor}
+nav.toc a.c0:hover{border-color:var(--blue)}nav.toc a.c1:hover{border-color:var(--green)}nav.toc a.c2:hover{border-color:var(--yellow)}nav.toc a.c3:hover{border-color:var(--orange)}
+main{min-width:0}
+main h2{font-size:26px;margin:44px 0 12px;padding:8px 12px;background:rgba(16,17,31,.9);border-left:10px solid;text-shadow:3px 3px 0 #000;scroll-margin-top:16px}
+main h2.c0{color:var(--blue);border-color:var(--blue)}main h2.c1{color:var(--green);border-color:var(--green)}main h2.c2{color:var(--yellow);border-color:var(--yellow)}main h2.c3{color:var(--orange);border-color:var(--orange)}
+main h3{color:#fff;margin:26px 0 6px;font-size:18px;border-bottom:2px dashed var(--line)}
+main p,main li{max-width:75ch}main strong{color:var(--yellow)}
+main code{background:#10111f;border:1px solid var(--line);padding:1px 5px;color:var(--green)}
+main pre{background:#0b0c1a;border:2px solid var(--line);border-left:8px solid var(--orange);padding:14px;overflow-x:auto;box-shadow:4px 4px 0 #000}
+main pre code{background:none;border:0;padding:0;color:var(--fg)}
+.tw{overflow-x:auto;margin:14px 0;border:2px solid var(--line);box-shadow:4px 4px 0 #000;background:rgba(10,11,28,.85)}
+table{border-collapse:collapse;width:100%;min-width:480px;font-size:14px}
+th{background:#171a3a;color:var(--yellow);text-align:left;padding:8px 10px;border-bottom:3px solid var(--blue)}
+td{padding:7px 10px;border-top:1px solid var(--line);vertical-align:top}tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+main ul,main ol{padding-left:24px}main li::marker{color:var(--green)}
+footer{grid-column:1/-1;text-align:center;color:var(--dim);font-size:13px;margin-top:40px}
+</style>
+<div class="wrap">
+<header class="hero"><img class="ufo" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAAAYCAYAAABZY7uwAAABEklEQVR4XmNkGCAw5dH//+RYnSPHyEiOPnIBE7kaRwogKTYUTDTBsf7gzHWS9IEAeoo590WLrDA24rmGoo/WKYqFFFeSEzBDHZAUQOQAQmXNPC3U1Jh0DZJKcYmjA5j5tEpJo2UQAUCzFEQo5VAb0ColjaaggUpBxAJYmYMOcInTG4ymIHqnIHqXPbSu1UZTEAFAcosYF/j/n7y+Fa0BIyPuvhuoZ0Co8cvoGBsEbpjtX7yOosAaigFEDCAYKIPV49QGuFLaaBlEbBn0f24WWeMzwx2MpiBqtYMYk6dhLa/gKS9pKsSqedlgasipxwFGUxCxZRDO9s0IKZtwpfjRFERpCiIWDNaUhitlEAtGUxABAADo7m/awe0jzgAAAABJRU5ErkJggg=="><img class="face" style="width:240px;height:240px" alt="UFO BOX start-up screen" src="data:image/png;base64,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"><div class="wm"><b>U</b><b>F</b><b>O</b> <b>B</b><b>O</b><b>X</b></div><div class="sub">Drum machine firmware for the M-VAVE FM-1</div><div class="btnrow"><a class="gbtn main" href="https://barfwave.github.io/ufo-box/webapp/installer/">Install it</a><a class="gbtn" href="#manual">Read the manual</a><a class="gbtn" href="https://github.com/Barfwave/ufo-box/releases/tag/v1.0">Download</a><a class="gbtn" href="https://github.com/Barfwave/ufo-box">GitHub</a></div><p class="intro">A built-in drummer with 10 styles and 50 kits, a separate percussion track, 11 kick-and-snare feels, complexity and intensity knobs, fills, swing and ghost notes, punch-in FX, a colour step grid, and a UFO game that plays itself. Install it from Chrome or Edge over USB. At your own risk.</p></header>
+<nav class="toc" id="manual"><a href="#s0" class="c0">1. What UFO BOX is</a><a href="#s1" class="c1">2. Quick start</a><a href="#s2" class="c2">3. Screen tour</a><a href="#s3" class="c3">4. Controls map</a><a href="#s4" class="c0">5. The drummer</a><a href="#s5" class="c1">6. Fills</a><a href="#s6" class="c2">7. Two drum tracks and the kits</a><a href="#s7" class="c3">8. Compressor, GRIT and FX</a><a href="#s8" class="c0">9. Punch-in FX and FX recording</a><a href="#s9" class="c1">10. Visualizers and the UFO game</a><a href="#s10" class="c2">11. Tempo master and MIDI clock</a><a href="#s11" class="c3">12. Recipes</a><a href="#s12" class="c0">13. Install and flash</a><a href="#s13" class="c1">14. Known limits and troubleshooting</a><a href="#s14" class="c2">15. Credits and licence</a></nav>
+<main><h2 id="s0" class="c0">1. What UFO BOX is</h2>
+<p>UFO BOX V1 is a drum machine that runs on the M-VAVE FM-1 in place of its normal firmware. You pick a style, set how busy and how hard it plays, and it plays a real, believable beat that loops. It has the layout of Sloop, so you can jam over it on guitar or synth.</p>
+<p>It is built on Sloop (by isod89), which is built on Felucca. What changed:</p>
+<ul>
+<li><strong>Two drum tracks.</strong> BEAT is the main kit. PERCUSSION is a second kit group with its own style, kit and level.</li>
+<li><strong>A hand-written drummer.</strong> Ten styles, with complexity, intensity, feel, fills, swing, ghost notes, humanize and push.</li>
+<li><strong>Sloop’s FX, kept.</strong> Hold-to-play punch-in FX, several at once, recorded and looped back with undo and redo.</li>
+<li><strong>A compressor and GRIT.</strong> A compressor send replaces the chorus, and a bit-crush and drive control sits on both tracks.</li>
+<li><strong>A new look.</strong> The alien-abduction theme: UFOs, stars and the four knob colors blue, green, yellow and orange.</li>
+<li><strong>Twelve visualizers.</strong> The first is a side-scrolling UFO game you steer with knob 1.</li>
+</ul>
+<p>UFO BOX V1 is the first release. Section 14 lists what is not finished.</p>
+<h2 id="s1" class="c1">2. Quick start</h2>
+<ol>
+<li>Power on the FM-1. The startup screen shows the big UFO saucer, then UFO BOX spells out in the knob colors and the letters hover for about a second and a half.</li>
+<li>You land on the <strong>TRACKS</strong> home screen: two rows, PERCUSSION on top and BEAT below, each with a UFO flying over its waveform.</li>
+<li>Press <strong>PLAY</strong>. A rock beat starts from bar 1. PLAY after STOP always restarts at bar 1.</li>
+<li>Turn the <strong>track knob</strong> (the ALGORITHM knob) to move between BEAT and PERCUSSION. Turn it clockwise for BEAT, counter-clockwise for PERCUSSION.</li>
+<li>Tap <strong>SEL</strong>. The screen changes to the drummer’s settings, four big columns colored like the four knobs. Turn <strong>KNOB 1</strong> to change the style.</li>
+<li>Turn <strong>KNOB 2</strong> to change the feel, and tap <strong>LFO</strong> to get complexity and intensity.</li>
+<li>Hold an <strong>FX</strong> key while it plays to punch an effect in. Let go and it stops.</li>
+<li>Press <strong>HOME</strong> on the TRACKS screen to open the visualizers. The UFO game comes first.</li>
+</ol>
+<p>Changes to the drummer land on the next beat, so nothing clicks or stutters while you turn a knob.</p>
+<h2 id="s2" class="c2">3. Screen tour</h2>
+<p><strong>Startup.</strong> The home-screen UFO, a big orange saucer with a green pilot, sits over a field of stars. UFO BOX spells out one letter at a time in the knob colors (blue, green, yellow, orange), then DRUM MACHINE appears under it and the letters hover.</p>
+<p><strong>TRACKS home.</strong> The top strip shows the tempo, the play position and the selected track. Each of the two rows shows the track number in its color, the track name and its kit, a level bar, and a flying saucer. The saucer is the same one used on the faders. It bobs up and down, jumps when its track hits a note and goes dark when the track is silent. Behind it trails the live waveform of the master mix: flat next to the saucer for the first third of the trail, then the waveform builds toward the tail. Under the rows are four dials for the selected track: SWING, LEVEL, STEPS and PAN.</p>
+<p><strong>Drum settings.</strong> On a drum track, SEL, ENV, LFO, EDIT and ARP open the drummer’s pages. Each page is four columns, one per knob, colored blue, green, yellow and purple like the knobs. A column shows its name on a colored bar, its value, and a small saucer on a fader that rises with the value. The saucer’s beam lights the column. The kit name of the selected track sits in the top strip, between the tempo and the track number.</p>
+<p><strong>Drum grid.</strong> The step grid is in the knob colors, one color per family of sounds: kicks orange, snare, clap and rim yellow, hats green, toms purple, cymbals blue, percussion cyan and the bell pink. A quiet hit is dimmer, a hard hit has a white cap, and on a hit under the playhead a white outline follows the beat across the grid.</p>
+<p><strong>Visualizers.</strong> Press HOME on the TRACKS screen to open them. See section 10.</p>
+<h2 id="s3" class="c3">4. Controls map</h2>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PLAY</td>
+<td>Starts from bar 1. The FM-1 is the tempo master and sends Start, Stop and MIDI clock over USB-C.</td>
+</tr>
+<tr>
+<td>STOP</td>
+<td>Stops the beat.</td>
+</tr>
+<tr>
+<td>REC</td>
+<td>Arms recording. With REC on and the beat playing, held FX are recorded and loop back.</td>
+</tr>
+<tr>
+<td>HOME</td>
+<td>Back to the TRACKS screen. Pressed on TRACKS it opens the visualizers; pressed again it closes them.</td>
+</tr>
+<tr>
+<td>Track knob (ALGORITHM)</td>
+<td>Picks the selected track on every screen: clockwise is BEAT, counter-clockwise is PERCUSSION.</td>
+</tr>
+<tr>
+<td>SEL</td>
+<td>The beat itself: style, feel, kick and snare feel, variation.</td>
+</tr>
+<tr>
+<td>ENV</td>
+<td>The parts on or off: kick, snare, hats, toms, cymbals.</td>
+</tr>
+<tr>
+<td>LFO</td>
+<td>The playing: complexity, intensity, push.</td>
+</tr>
+<tr>
+<td>EDIT</td>
+<td>The rest: swing, ghost notes, hat, humanize, GRIT, kit, level.</td>
+</tr>
+<tr>
+<td>ARP</td>
+<td>Fills, plus swing and ghost notes. Hold ARP for the roll, as on Sloop.</td>
+</tr>
+<tr>
+<td>SELECT knob</td>
+<td>On the drum home it turns through the seven settings pages. On the TRACKS screen it sets the tempo. In the visualizers it picks the style.</td>
+</tr>
+<tr>
+<td>KNOB 1 to KNOB 4</td>
+<td>Edit the four columns of the page on screen. In the UFO game, KNOB 1 steers the UFO.</td>
+</tr>
+<tr>
+<td>FX keys</td>
+<td>Hold to punch an effect in; see section 9.</td>
+</tr>
+<tr>
+<td>FILL</td>
+<td>Plays a fill now or on the next bar.</td>
+</tr>
+<tr>
+<td>OCT- and OCT+</td>
+<td>With an FX key held, OCT- is undo and OCT+ is redo for recorded FX. Both together clear them all.</td>
+</tr>
+</tbody>
+</table>
+<p>Tapping a section button again goes to that section’s next page. Pages go round, so after the last one you are back at the first.</p>
+<h2 id="s4" class="c0">5. The drummer</h2>
+<p>Every style is a hand-written groove, two bars long, and lines up with the bar so loops repeat cleanly. Variation only changes what a real drummer would change; the kick and snare backbeat never moves.</p>
+<h3>Styles</h3>
+<table>
+<thead>
+<tr>
+<th>Style</th>
+<th>What it is</th>
+<th>Good for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ROCK</td>
+<td>Kick on 1, snare on 2 and 4, straight eighth hats</td>
+<td>Almost anything; the default</td>
+</tr>
+<tr>
+<td>BLUES</td>
+<td>Swung shuffle on an eighth grid</td>
+<td>Slow blues, 12-bar jams</td>
+</tr>
+<tr>
+<td>FUNK</td>
+<td>Syncopated kick, ghost snares, light swing</td>
+<td>Tight rhythm guitar</td>
+</tr>
+<tr>
+<td>POP</td>
+<td>Four on the floor, off-beat open hats, claps on 2 and 4</td>
+<td>Dance and pop loops, arps</td>
+</tr>
+<tr>
+<td>REGGAE</td>
+<td>One drop: kick and rim on beat 3, shaker, cowbell, conga</td>
+<td>Skank guitar, dub</td>
+</tr>
+<tr>
+<td>HIPHOP</td>
+<td>Boom bap, swung sixteenths, roll-heavy hat variation</td>
+<td>Sampled-style loops</td>
+</tr>
+<tr>
+<td>HALF</td>
+<td>Half time: snare on beat 3</td>
+<td>Heavy riffs, ballads, doom</td>
+</tr>
+<tr>
+<td>BREAK</td>
+<td>Gritty break-beat</td>
+<td>Loaf Breaker-style breaks</td>
+</tr>
+<tr>
+<td>JUNGLE</td>
+<td>Amen-style chopped breaks</td>
+<td>Fast breakbeat</td>
+</tr>
+<tr>
+<td>LOFI PUNK</td>
+<td>Simple four on the floor, egg punk</td>
+<td>Fast, rough, simple</td>
+</tr>
+</tbody>
+</table>
+<h3>Settings, by button</h3>
+<p><strong>SEL, the beat itself:</strong> STYLE, FEEL (half, normal, 3:2, double), K+S (the kick and snare alone: eleven choices, see Kick and snare feels) and VARI (A or B).</p>
+<p><strong>ENV, the parts:</strong> KICK, SNARE, HATS and TOMS on or off, then a second page with CYMB. Mute the hats to leave the heart of the beat, or mute kick and snare to leave only the extras.</p>
+<p><strong>LFO, the playing:</strong> CMPLX (0 to 15), INTENS (0 to 15) and PUSH (-2 to +2, how far ahead of or behind the beat it sits).</p>
+<p><strong>EDIT, the rest:</strong> SWING (off to heavy), GHOST (normal, none, all), HAT (normal, closed, open), HUMAN (off, light, loose) on the first page; GRIT, KIT and LEVEL on the second.</p>
+<p><strong>ARP:</strong> SMALL fill, BIG fill, SWING, GHOST. See section 6.</p>
+<h3>Complexity and intensity</h3>
+<p>Complexity only adds parts. Tier 1 (0 to 3) is kick, snare and hat; tier 2 (4 to 7) adds ghost notes, an open hat and a second kick; tier 3 (8 to 11) adds sixteenth hats, ghost snares and extra kicks; tier 4 (12 to 15) adds crash on the 1, rim clicks and little tom touches. At the top tier some ghost notes drop out here and there so a long loop does not sound robotic.</p>
+<p>Intensity only changes how hard the notes hit, never where they are. Low is soft, close to brushes; high accents hard with ghosts still light underneath.</p>
+<h3>Feel</h3>
+<p>FEEL steps half time, normal, 3:2, double time. The pattern changes speed but the tempo and MIDI clock to your amp do not, so everything stays in sync. The change waits for the next bar line.</p>
+<h3>Kick and snare feels</h3>
+<p>K+S changes only the kick and snare. The hats, toms and percussion keep playing the beat. It steps through eleven choices:</p>
+<ul>
+<li><strong>HALF:</strong> one snare a bar, on beat 3.</li>
+<li><strong>NORMAL:</strong> the style’s own kick and snare.</li>
+<li><strong>3:2:</strong> three kicks and two snares a bar.</li>
+<li><strong>DOUBLE:</strong> the snare on every other eighth.</li>
+<li><strong>QUARTER:</strong> the snare on beat 4 only, for very slow, heavy grooves.</li>
+<li><strong>4 FLOOR:</strong> the kick on every beat. The snare stays as the style plays it.</li>
+<li><strong>BACKBEAT:</strong> the snare on beats 1 and 3, the kick on beats 2 and 4. An old-school country feel.</li>
+<li><strong>SHUFFLE:</strong> the whole beat swung 12/8, like blues. A SWING you set yourself wins over it.</li>
+<li><strong>HLF SHUF:</strong> half-time kick and snare with the same shuffle swing, in the spirit of the Purdie shuffle.</li>
+<li><strong>PUSH:</strong> the whole groove sits slightly ahead of the beat.</li>
+<li><strong>DRAG:</strong> the whole groove sits slightly behind the beat.</li>
+</ul>
+<p>Like every drummer setting, a change lands on the next bar.</p>
+<h2 id="s5" class="c1">6. Fills</h2>
+<ul>
+<li><strong>FILL key</strong> (the same key as in Sloop’s MIX layer) plays a fill now or on the next bar.</li>
+<li><strong>Auto fills</strong> are set on the ARP page. SMALL is every 2, 4, 8 or 16 bars and takes the last beat; BIG is every 4, 8, 16 or 32 bars and takes the last half bar. Each can be off.</li>
+<li>Fills only touch the end of the bar, so the groove before them keeps going, and a crash can open the next bar.</li>
+<li>Variation (VARI) swaps in a different take of the pattern for a bar or two.</li>
+</ul>
+<h2 id="s6" class="c2">7. Two drum tracks and the kits</h2>
+<p><strong>BEAT</strong> is the main kit: the full drummer with every setting above. <strong>PERCUSSION</strong> is a second group with its own style (PSTYLE, or SAME as the beat), its own complexity and intensity, its own kit and level, plus feel, variation, swing, push, humanize, ghost, hat and GRIT. It has no parts on or off page.</p>
+<p>Each track has its own kit, level, pan, mute, meter and FX sends. On PERCUSSION the kit knob lists SHAKE, LATIN, WOOD and BELLS first, then the drum kits. BEAT lists only drum kits.</p>
+<p><strong>Kits:</strong> ACOUSTIC, DEEP, TIGHT, BRIGHT, DARKWAVE, then the electronic kits 808, 909, 606, 80S, VINTAGE, TRAP, DRILL, BOOMBAP, LO-FI, PHONK, HOUSE, D.HOUSE, TECHNO, MINIMAL, ELECTRO, DISCO, GARAGE, JUNGLE, DUBSTEP, DEMBOW, AMAPIANO, AFRO, LATIN, TRIBAL, SYNTHWV, CHIP, ARCADE, GLITCH, INDUSTR, HYPER, AMBIENT, JAZZ, then your own USR1 to USR4 and USR3+4, SYN1 to SYN4, SHAKE, LATIN, WOOD, BELLS and RUSTY.</p>
+<p>The kit name of the selected track shows in the top strip of the drum screens.</p>
+<h2 id="s7" class="c3">8. Compressor, GRIT and FX</h2>
+<p><strong>Compressor.</strong> It replaces Sloop’s chorus and is always on, on the FX page where the chorus fader was. Each drum track has its own compressor send. CMP is how much goes in, THR is the threshold (lower squeezes more) and RAT is the ratio. Turn CMP up for a tighter, punchier kit.</p>
+<p><strong>GRIT</strong> (EDIT page 2, 0 to 15) adds bit-crush and drive to both drum tracks, from clean to gritty break-beat.</p>
+<p><strong>FX page.</strong> Sloop’s pages are kept: inserts, slicer, filter and the sends (DIST, CMP, DLY, REV), on both drum tracks.</p>
+<p><strong>Roll.</strong> Hold ARP for the roll, as on Sloop.</p>
+<h2 id="s8" class="c0">9. Punch-in FX and FX recording</h2>
+<p><strong>Holding FX.</strong> Hold an FX key and the effect is on; let go and it stops. You can hold several at once. A looping effect (loops, stutter, reverse, stop, half, echo, wobble, rewind, octave up, flanger, freeze) can be held together with filters, phone, crush, alias, gate, kills, auto-pan, mono or fade-out. Two looping effects at once: the newest wins, and when you let go of it the older one comes back.</p>
+<p><strong>Recording.</strong> With REC on and the beat playing, whatever you hold is recorded and replayed every pass. Your live hold wins over the replay. Filter knob (KNOB 4 on the FX page) sweeps are recorded and looped too. Each drum channel records and clears its own FX independently.</p>
+<table>
+<thead>
+<tr>
+<th>Keys</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FX + OCT-</td>
+<td>Undo the last recorded take, at the next bar line</td>
+</tr>
+<tr>
+<td>FX + OCT+</td>
+<td>Redo it</td>
+</tr>
+<tr>
+<td>FX + both OCT</td>
+<td>Clear all recorded FX</td>
+</tr>
+</tbody>
+</table>
+<p>Eight takes are kept. Changing the style or parts overrides the recorded FX.</p>
+<h2 id="s9" class="c1">10. Visualizers and the UFO game</h2>
+<p>Press HOME on the TRACKS screen to open the visualizers. The SELECT knob steps through twelve styles, in this order: UFO GAME, OSCILLOSCOPE, SPECTRUM, SPECTROGRAM, LISSAJOUS, VU METERS, CIRCLE, TAPE, LCD, BOUNCE, ORBIT, WIRES. Bounce, orbit and circle use the same UFO as the home screen.</p>
+<h3>UFO GAME</h3>
+<p>A side-scroller. Houses and trees (bright) pass in front of tall dim windowed skyscrapers, all in random blue, green, yellow and purple.</p>
+<ul>
+<li><strong>Autopilot.</strong> When the game opens, the UFO flies itself and keeps clear of everything. Turn KNOB 1 and you take over. If you crash and don't turn the knob again, the autopilot flies once more.</li>
+<li><strong>KNOB 1</strong> sets the UFO’s height; each click moves it 8 pixels.</li>
+<li><strong>Obstacles:</strong> towers, hanging pillars and mines (a yellow plus with a red center).</li>
+<li><strong>Rival UFOs</strong> (purple) show up after a score of 120 and shoot aimed bullets. Dodge them.</li>
+<li><strong>Snare, clap and electronic snare hits</strong> fire cyan lasers from your UFO. <strong>Kick hits</strong> send blue pulse bars off the tail.</li>
+<li>While the autopilot flies, or the beat is stopped, the UFO also fires by itself every few steps.</li>
+<li>Hit anything and you explode. CRASH! shows, and it restarts after a moment.</li>
+<li>SCORE and BEST are at the bottom.</li>
+</ul>
+<h2 id="s10" class="c2">11. Tempo master and MIDI clock</h2>
+<p>The FM-1 is the tempo master. It sends Start, Stop and MIDI clock over USB-C. Plug the FM-1 and your other gear into one USB hub with a phone or computer as host, press PLAY on the FM-1, and anything that follows MIDI clock follows its tempo.</p>
+<h2 id="s11" class="c3">12. Recipes</h2>
+<table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>Settings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Blues jam</td>
+<td>BLUES, complexity 4, intensity 6, small fill every 8 bars</td>
+</tr>
+<tr>
+<td>Funk groove</td>
+<td>FUNK, complexity 9, intensity 9, VARI B</td>
+</tr>
+<tr>
+<td>Dance loop</td>
+<td>POP, complexity 6, intensity 11, feel normal</td>
+</tr>
+<tr>
+<td>Heavy and slow</td>
+<td>HALF, complexity 5, intensity 13, big fills</td>
+</tr>
+<tr>
+<td>Gritty break</td>
+<td>BREAK, GRIT 8, hold a filter FX while recording</td>
+</tr>
+<tr>
+<td>Fast jungle</td>
+<td>JUNGLE, percussion PSTYLE SAME, PERCUSSION kit SHAKE</td>
+</tr>
+<tr>
+<td>Switch it up</td>
+<td>Feel to 3:2 for a bar, then back to normal</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s12" class="c0">13. Install and flash</h2><p>Open the <a href="https://barfwave.github.io/ufo-box/webapp/installer/">install page</a> in Chrome or Edge. Plug the FM-1 straight into the computer (no hub), pick the package and install. Do not unplug until it says done. The unit restarts into the UFO BOX startup screen.</p><p>The firmware file <code>UFO-BOX-V1.fwsc</code> is also on the <a href="https://github.com/Barfwave/ufo-box/releases/tag/v1.0">release page</a>, with the source zip and checksums. The same installer can take you back to Sloop or the original firmware.</p><p>To build it yourself, see <code>BUILDING.md</code> and <code>UFO-BOX-CHECKLIST.md</code> in the <a href="https://github.com/Barfwave/ufo-box">repository</a>. You need the JieLi compiler and three files of the AC79 SDK.</p><h2 id="s13" class="c1">14. Known limits and troubleshooting</h2>
+<ul>
+<li>Drummer settings are not saved in a project yet; they reset at power off.</li>
+<li>There is no separate compressor blend knob per channel yet; each drum track has its own CMP send.</li>
+<li>Tom and ride patterns per style and the big-fill timing still need tuning by ear.</li>
+<li>A small glitch can show in the top row when you switch between percussion and beat on the style screen with effects loaded. It is not yet understood.</li>
+<li>If the screen or sound looks wrong, note exactly what you see and which page you were on.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Try</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Installer will not see the FM-1</td>
+<td>Plug straight into the PC, not a hub; press Ctrl+Shift+R on the page</td>
+</tr>
+<tr>
+<td>No beat on PLAY</td>
+<td>Check the style is not muted on the ENV page and the level is up on the EDIT page</td>
+</tr>
+<tr>
+<td>UFO flies by itself in the game</td>
+<td>That is the autopilot. Turn KNOB 1 to take over; the other knobs do nothing there</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s14" class="c2">15. Credits and licence</h2>
+<p>UFO BOX is a fork of Sloop by isod89, which is built on Felucca by Leo Kuroshita. It is released under GPL-3.0. M-VAVE and FM-1 are trademarks of their owners; this project is not made or endorsed by M-VAVE. The saucer logo is the same pixel UFO the home screen draws.</p></main>
+<footer>Have fun. Make something loud and a bit strange.<br>UFO BOX is a fork of <a href="https://github.com/isod89/sloop-fm1">Sloop</a> by isod89, built on <a href="https://github.com/hugelton/Felucca">Felucca</a> by Leo Kuroshita (Hügelton Instruments). GPL-3.0. M-VAVE and FM-1 are trademarks of their owners; this project is not affiliated with them.</footer></div>
+<script>
+(function(){
+ document.querySelectorAll('main table').forEach(function(t){var w=document.createElement('div');w.className='tw';t.parentNode.insertBefore(w,t);w.appendChild(t)});
+ var c=document.getElementById('sky'),x=c.getContext('2d'),W,H,N=260,S=[],K=['#ffffff','#3c78ff','#3ce66e','#ffd728','#ff7828'];
+ function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
+ for(var i=0;i<N;i++)S.push({x:Math.random()*2-1,y:Math.random()*2-1,z:Math.random(),c:K[i%5]});
+ var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ function f(){x.fillStyle='#05050d';x.fillRect(0,0,W,H);
+  for(var i=0;i<N;i++){var s=S[i],o=s.z;if(!calm)s.z-=0.004;if(s.z<=0.03){s.x=Math.random()*2-1;s.y=Math.random()*2-1;s.z=1;o=1}
+   var sc=Math.max(W,H)*0.28,x1=W/2+s.x/s.z*sc*0.5,y1=H/2+s.y/s.z*sc*0.5,x0=W/2+s.x/o*sc*0.5,y0=H/2+s.y/o*sc*0.5,b=1-s.z;
+   x.globalAlpha=0.25+0.7*b;x.strokeStyle=s.c;x.lineWidth=1+b*2;x.beginPath();x.moveTo(x0,y0);x.lineTo(x1,y1);x.stroke()}
+  x.globalAlpha=1;if(!calm)requestAnimationFrame(f)}f();
+})();
+</script></body></html>
